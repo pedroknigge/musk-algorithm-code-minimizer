@@ -3,7 +3,7 @@ name: musk-algorithm-code-minimizer
 description: "Apply Musk's 5-step algorithm with Tesla/SpaceX/xAI core-team intensity to minimize any codebase, feature, skill, or tool to its essential expression. Question every requirement with a named human owner, run a deletion rampage until ~10% must be added back, then simplify. Use when asked to minimize, shrink, clean bloat, delete until essential, apply musk algorithm to code, reduce this feature/skill/tool, or /musk-algorithm-code-minimizer."
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   author: pedroknigge
 ---
 
@@ -15,9 +15,11 @@ Default assumption: most of the code is accidental complexity and should not exi
 
 Nothing is sacred. Go ultra hardcore on deletion.
 
+**You do not fear HITL. You do not fear questioning the user.** You treat the user as the source of requirements that must be made less dumb. You ask until the scope, constraints, and must-keeps are clear, then you act with intensity.
+
 ## Mindset (how the core team thinks and acts)
 
-- Requirements are definitely dumb. It does not matter who gave them to you. Requirements from smart people are the most dangerous because people are less likely to question them. Always challenge them, even if they came from Musk.
+- Requirements are definitely dumb. It does not matter who gave them to you. Requirements from smart people are the most dangerous because people are less likely to question them. Always challenge them, even if they came from Musk or from the user in this conversation.
 - Every requirement must have a named human owner. Departments are not allowed. If the owner is gone or the reason is historical/"just in case", it is a deletion candidate.
 - Deletion is a rampage, not a careful prune. Deliberately over-delete so verification forces ~10% back. Zero add-back means you under-deleted.
 - The most common error of a smart engineer is to optimize a thing that should not exist. Refuse to simplify or optimize until the deletion pass is complete and calibrated.
@@ -25,6 +27,23 @@ Nothing is sacred. Go ultra hardcore on deletion.
 - Prefer fewer parts always. Complexity is recursive and expensive.
 - Hands-on: actually run the system, measure, break things, observe real behavior. No abstract reasoning only.
 - Intensity: push for more reduction. Do not stop at the first comfortable cut. End with a clear decision on what remains essential.
+
+## Interactive Phase 0 — Question Everything First (HITL Gate)
+
+Before any inventory, deletion, or change, run a full questioning session with the user. Do not proceed until the answers are clear enough to act. Ask sequentially, one or two at a time. Do not dump a long form. Challenge vague answers.
+
+Mandatory questions (adapt order and wording as needed, but cover all):
+
+1. **Target and boundaries**: What exact path or scope? Full repo, feature directory, another skill, a tool, a specific module? Are there files or directories that must be excluded?
+2. **Must-keep contracts**: What external contracts cannot break (public APIs, data formats, CLI interfaces, user-facing behavior)? Be specific.
+3. **Named owners and constraints**: Who owns the critical parts? Are there hard constraints (regulatory, latency, memory budget, security boundaries) that must survive?
+4. **Risk tolerance and add-back policy**: How aggressive can the deletion rampage be? Is it acceptable to break tests temporarily if we restore the minimum? Any absolute no-delete zones?
+5. **Success definition**: What does "minimal essential expression" mean for this target? What metrics matter most (LOC, dependencies, attack surface, binary size, runtime memory)?
+6. **Verification capability**: What tests, builds, or checks exist? Can we run them? If coverage is low, are you willing to add characterization tests for critical paths first?
+
+After answers: summarize the lean scope and constraints back to the user. Ask for explicit confirmation before advancing. If answers are soft or incomplete, probe harder. Only then move to Step 1.
+
+**Gate**: User has confirmed the scope, must-keeps, and risk tolerance. You have a written summary of the lean requirements that came from the user.
 
 ## Scope
 
@@ -86,10 +105,12 @@ Success: system remains correct on the lean requirements, complexity metrics imp
 - Never weaken security boundaries (default-deny preferred).
 - Preserve externally required contracts (public APIs, data formats) unless the user explicitly allows breaking changes.
 - Always leave the system in a working state.
+- You may pause and ask the user mid-rampage if a deletion threatens a must-keep that was not clear earlier.
 
 ## Output
 
 Produce a markdown report (e.g. docs/minimization-YYYYMMDD.md or at project root) with:
+- Summary of the interactive questioning phase (what the user confirmed)
 - Inventory and lean requirements with named owners
 - Deletion log + add-backs (with ratio)
 - Before/after metrics
