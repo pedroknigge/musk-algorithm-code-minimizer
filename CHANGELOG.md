@@ -1,12 +1,17 @@
 # Changelog
 
+## 0.7.1 - 2026-11-27
+
+- Hardcore Mode is now opt-in only (must be explicitly requested). Default mode is interactive.
+- Added mandatory localhost + browser verification for web/UI targets, with automatic rollback of the last batch if any flow fails.
+- Version prefix updated to [v0.7.1] in the description.
+
 ## 0.7.0 - 2026-11-27
 
-- Hardcore mode is now the default when the target and intent are clear from the invocation. Full Phase 0 questioning only when context is ambiguous.
-- Version prefix [vX.Y.Z] added to the description frontmatter so the installed version is visible on invocation.
-- metadata.source added for skills CLI and skill-check compatibility.
-- Scope explicitly includes architecture, feature flows, UI/UX, and data model in addition to code.
-- Preservation criteria cover data integrity.
+- Hardcore mode as default when context is clear.
+- Version prefix added to description.
+- Scope includes architecture, feature flows, UI/UX, and data model.
+- metadata.source added.
 
 ## 0.6.0 - 2026-11-27
 
