@@ -1,9 +1,9 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.8.0] Apply Musk's 5-step algorithm to minimize a scoped target (module, feature, or command) to essential expression. Requires mechanical evidence before deletion. Hard rules: never delete or weaken tests, security, locks, or validation without explicit human approval. Hardcore mode is opt-in. Uses verification + rollback. Use for surgical reduction of a single bounded scope, not whole-repo + UI + data model in one pass."
+description: "[v0.8.2] Apply Musk's 5-step algorithm to minimize a scoped target to essential expression. Requires mechanical evidence. Hard rules: never delete or weaken tests, security, locks, or validation without explicit approval. Hardcore mode is opt-in (full scope allowed). Launches localhost on a free port for live verification of the whole app. Uses verification + rollback. Use for surgical reduction."
 license: MIT
 metadata:
-  version: "0.8.0"
+  version: "0.8.2"
   author: pedroknigge
   source: "https://github.com/pedroknigge/musk-algorithm-code-minimizer"
 ---
@@ -22,7 +22,8 @@ Nothing is sacred. But every deletion must be backed by mechanical evidence and 
 
 - **Never delete, weaken, or omit tests, assertions, or edge-case coverage** without explicit human approval in the current session. A green suite after deleting tests is a failure, not success.
 - **Never delete or weaken security boundaries, locks, authentication, authorization, input validation, or rate limits** just because the happy path still works.
-- **One scoped cut per session.** Target a single module, feature, command, or directory. Do not attempt full-repo + architecture + UI + data model in one pass.
+- **Normal mode: one scoped cut per session.** Target a single module, feature, command, or directory.
+- **Hardcore mode: full scope allowed** (code + architecture + flows + UI + data model) in one session if requested.
 - Always leave the system in a working state. Roll back the last batch immediately on verification failure.
 
 ## Mechanical Evidence (required before any deletion)
@@ -38,7 +39,7 @@ Do not rely only on visual inspection of the prompt context.
 
 ## Scope
 
-Default to a single bounded scope (module, feature folder, command, or skill). Expand only if the user explicitly requests it and confirms the broader scope.
+Normal mode: single bounded scope. Hardcore mode: full scope permitted when explicitly requested.
 
 ## Preservation Criteria
 
@@ -48,21 +49,27 @@ Protect essential complexity required for real scalability, maintainability, res
 
 Default is interactive. Ask minimum questions only when the target, must-keeps, or risk tolerance are unclear. Hardcore Mode skips most questioning but still obeys the Hard Rules and verification.
 
-## Verification
+## Verification (localhost on free port for the whole app)
 
-- Run available tests, type checks, or build after each batch.
-- For web/UI targets: start localhost and use the harness/IDE browser to exercise main flows.
-- On failure: roll back the last batch immediately, record it, and continue or stop.
+Whenever the target is a runnable application (web, API, CLI server, or any service that can be started):
+
+1. Detect or choose a free port.
+2. Launch the application on localhost using that free port with the project's standard start command.
+3. Perform live checking/testing of the whole app: main endpoints, critical flows, health checks, and (if UI exists) browser verification via the harness/IDE browser.
+4. After each deletion batch, re-verify that the app still starts and the essential paths respond correctly.
+5. **If anything fails** (app does not start, endpoints error, tests fail, UI broken): immediately roll back the last batch, record the failure, restore the minimum required, and continue or stop.
+
+For non-runnable targets, use the available test suite, type checks, or build. Always leave the system in a working state.
 
 ## Steps (strict order)
 
 1. **Question requirements** with named owners. Use mechanical evidence.
-2. **Deletion rampage** on the scoped target only. Over-delete so ~10% must be added back. Prefer whole modules or unused pieces.
+2. **Deletion rampage** on the allowed scope. Over-delete so ~10% must be added back. Prefer whole modules or unused pieces.
 3. **Simplify only survivors.** Collapse paths, prefer primitives and data. No new abstractions unless they reduce net complexity.
 4. Accelerate and automate only after the above.
 
 ## Output
 
-Markdown report with: scope, mechanical evidence used, lean requirements, deletion log + add-back ratio, before/after metrics, residual risks, and verification results.
+Markdown report with: scope, mechanical evidence used, lean requirements, deletion log + add-back ratio, before/after metrics, residual risks, localhost/port used, and verification results.
 
-Every remaining element must have survived evidence + verification. Rinse and repeat only on a new scoped target.
+Every remaining element must have survived evidence + verification. Rinse and repeat only on a new scoped target (or full scope in Hardcore).
