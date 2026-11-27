@@ -1,8 +1,8 @@
 # Musk Algorithm Code Minimizer
 
-**[v0.8.0] Surgical reduction of a scoped target using Musk's Algorithm.**
+**[v0.8.2] Surgical reduction using Musk's Algorithm.**
 
-Requires mechanical evidence. Hard rules against deleting tests or security code. Hardcore mode is opt-in only. One scoped cut per session.
+Requires mechanical evidence. Hard rules against deleting tests or security code. Hardcore mode is opt-in (full scope allowed). Normal mode: single scoped cut. Launches localhost on a free port for live checking of the running app.
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
@@ -31,9 +31,7 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 
 ## Use
 
-Point it at a single module, feature, or command. Example: "minimize only orderfield/scripts/of/ while keeping WAL tests intact".
-
-Hardcore mode only on explicit request.
+Point it at a target. In normal mode it limits to one scoped cut. In hardcore mode (explicit request) it can attack the full scope while still verifying the running app on localhost.
 
 ## License
 

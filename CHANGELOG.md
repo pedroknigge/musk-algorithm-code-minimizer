@@ -1,13 +1,18 @@
 # Changelog
 
+## 0.8.2 - 2026-11-27
+
+- Live verification: launch the application on localhost on a free port for any runnable app (not only UI/UX). Check that the process starts and main functional paths respond. Automatic rollback on failure.
+- Hardcore mode explicitly allows full scope in one session. Normal mode keeps single scoped cut.
+- Version prefix [v0.8.2] in description.
+
+## 0.8.1 - 2026-11-27
+
+- Hardcore mode allows full scope. Normal mode keeps single scoped cut.
+
 ## 0.8.0 - 2026-11-27
 
-- Frozen after audit. Minimal patch only.
-- Hard rules: never delete or weaken tests, security, locks, or validation without explicit human approval.
-- Require mechanical evidence (dead-code detection, large files, unused deps, git history) before deletion.
-- Force single scoped cut per session (no full-repo + UI + data model in one pass).
-- Fixed README drift. Hardcore remains opt-in.
-- Version prefix [v0.8.0] in description.
+- Frozen after audit. Hard rules against deleting tests/security. Mechanical evidence required. Single scoped cut (later adjusted). README drift fixed.
 
 ## 0.7.1 - 2026-11-27
 

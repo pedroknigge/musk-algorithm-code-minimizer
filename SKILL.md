@@ -1,6 +1,6 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.8.2] Apply Musk's 5-step algorithm to minimize a scoped target to essential expression. Requires mechanical evidence. Hard rules: never delete or weaken tests, security, locks, or validation without explicit approval. Hardcore mode is opt-in (full scope allowed). Launches localhost on a free port for live verification of the whole app. Uses verification + rollback. Use for surgical reduction."
+description: "[v0.8.2] Apply Musk's 5-step algorithm to minimize a scoped target to essential expression. Requires mechanical evidence. Hard rules: never delete or weaken tests, security, locks, or validation without explicit human approval. Hardcore mode is opt-in (full scope allowed). Normal mode: single scoped cut. Launches localhost on a free port for live checking/testing of the running app (not only UI). Uses verification + automatic rollback."
 license: MIT
 metadata:
   version: "0.8.2"
@@ -18,12 +18,14 @@ Nothing is sacred. But every deletion must be backed by mechanical evidence and 
 
 **Hardcore Mode is opt-in only.** Default mode is interactive. Activate Hardcore only on explicit request ("hardcore", "modo cafeinado", "sin preguntas").
 
+In Hardcore Mode the single-scoped-cut limit does not apply: the full scope (code, architecture, flows, UI, data model) may be attacked in one session, still obeying Hard Rules and verification.
+
 ## Hard Rules (non-negotiable)
 
 - **Never delete, weaken, or omit tests, assertions, or edge-case coverage** without explicit human approval in the current session. A green suite after deleting tests is a failure, not success.
 - **Never delete or weaken security boundaries, locks, authentication, authorization, input validation, or rate limits** just because the happy path still works.
 - **Normal mode: one scoped cut per session.** Target a single module, feature, command, or directory.
-- **Hardcore mode: full scope allowed** (code + architecture + flows + UI + data model) in one session if requested.
+- **Hardcore mode: full scope allowed** in one session.
 - Always leave the system in a working state. Roll back the last batch immediately on verification failure.
 
 ## Mechanical Evidence (required before any deletion)
@@ -39,7 +41,8 @@ Do not rely only on visual inspection of the prompt context.
 
 ## Scope
 
-Normal mode: single bounded scope. Hardcore mode: full scope permitted when explicitly requested.
+- Normal mode: single bounded scope (module, feature folder, command, or skill).
+- Hardcore mode: full scope permitted (code + architecture + feature flows + UI/UX + data model).
 
 ## Preservation Criteria
 
@@ -49,27 +52,29 @@ Protect essential complexity required for real scalability, maintainability, res
 
 Default is interactive. Ask minimum questions only when the target, must-keeps, or risk tolerance are unclear. Hardcore Mode skips most questioning but still obeys the Hard Rules and verification.
 
-## Verification (localhost on free port for the whole app)
+## Live Verification with Localhost (for any runnable app)
 
-Whenever the target is a runnable application (web, API, CLI server, or any service that can be started):
+When the target is a runnable application (web, API, CLI server, or any service that can be started):
 
 1. Detect or choose a free port.
-2. Launch the application on localhost using that free port with the project's standard start command.
-3. Perform live checking/testing of the whole app: main endpoints, critical flows, health checks, and (if UI exists) browser verification via the harness/IDE browser.
-4. After each deletion batch, re-verify that the app still starts and the essential paths respond correctly.
-5. **If anything fails** (app does not start, endpoints error, tests fail, UI broken): immediately roll back the last batch, record the failure, restore the minimum required, and continue or stop.
+2. Start the application on localhost on that free port using the project's standard command.
+3. Confirm the process is alive and responding (health check, root endpoint, or basic smoke request).
+4. After each significant deletion batch, re-start or re-check the running instance and exercise the main functional paths (API calls, critical flows, not only UI).
+5. Use the harness or IDE browser when a UI exists; also use direct requests or the project's test client for non-UI paths.
+6. **If anything fails**: immediately roll back the last batch, record the failure, restore the minimum required for the app to start and respond, and continue or stop.
+7. Do not advance while the application cannot start or the main paths are broken.
 
-For non-runnable targets, use the available test suite, type checks, or build. Always leave the system in a working state.
+For pure libraries or non-runnable targets, rely on the test suite, type checks, and build. Always leave the system in a working state.
 
 ## Steps (strict order)
 
 1. **Question requirements** with named owners. Use mechanical evidence.
-2. **Deletion rampage** on the allowed scope. Over-delete so ~10% must be added back. Prefer whole modules or unused pieces.
+2. **Deletion rampage** (scoped in normal mode, full in hardcore). Over-delete so ~10% must be added back. Prefer whole modules or unused pieces.
 3. **Simplify only survivors.** Collapse paths, prefer primitives and data. No new abstractions unless they reduce net complexity.
 4. Accelerate and automate only after the above.
 
 ## Output
 
-Markdown report with: scope, mechanical evidence used, lean requirements, deletion log + add-back ratio, before/after metrics, residual risks, localhost/port used, and verification results.
+Markdown report with: scope, mode used, mechanical evidence, lean requirements, deletion log + add-back ratio, before/after metrics, residual risks, and verification results (including localhost port and live checks).
 
-Every remaining element must have survived evidence + verification. Rinse and repeat only on a new scoped target (or full scope in Hardcore).
+Every remaining element must have survived evidence + verification. Rinse and repeat only on a new target.
