@@ -1,38 +1,41 @@
 # Changelog
 
+## 0.8.0 - 2026-11-27
+
+- Frozen after audit. Minimal patch only.
+- Hard rules: never delete or weaken tests, security, locks, or validation without explicit human approval.
+- Require mechanical evidence (dead-code detection, large files, unused deps, git history) before deletion.
+- Force single scoped cut per session (no full-repo + UI + data model in one pass).
+- Fixed README drift. Hardcore remains opt-in.
+- Version prefix [v0.8.0] in description.
+
 ## 0.7.1 - 2026-11-27
 
-- Hardcore Mode is now opt-in only (must be explicitly requested). Default mode is interactive.
-- Added mandatory localhost + browser verification for web/UI targets, with automatic rollback of the last batch if any flow fails.
-- Version prefix updated to [v0.7.1] in the description.
+- Hardcore Mode opt-in only. Localhost + browser verification with rollback.
 
 ## 0.7.0 - 2026-11-27
 
-- Hardcore mode as default when context is clear.
-- Version prefix added to description.
-- Scope includes architecture, feature flows, UI/UX, and data model.
-- metadata.source added.
+- Hardcore as default when context clear. Scope expansion.
 
 ## 0.6.0 - 2026-11-27
 
-- Version visible at the start of the description.
-- Explicit Hardcore / cafeinado mode added (opt-in).
+- Version in description. Explicit Hardcore mode.
 
 ## 0.5.0 - 2026-11-27
 
-- Data model analysis added to scope.
+- Data model in scope.
 
 ## 0.4.0 - 2026-11-27
 
-- Scope expanded to architecture, feature flows, and UI/UX.
+- Architecture, feature flows, UI/UX in scope.
 
 ## 0.3.0 - 2026-11-27
 
-- Preservation criteria (scalability, maintainability, essential redundancy, compensation) applied at every step.
+- Preservation criteria added.
 
 ## 0.2.0 - 2026-11-27
 
-- Interactive Phase 0 (HITL Gate) added.
+- Interactive Phase 0.
 
 ## 0.1.0 - 2026-11-27
 

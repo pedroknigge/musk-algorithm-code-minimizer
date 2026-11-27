@@ -1,16 +1,14 @@
 # Musk Algorithm Code Minimizer
 
-**[v0.8.0] Apply Elon Musk's Algorithm to reduce any codebase, feature, skill or tool to its essential minimal expression.**
+**[v0.8.0] Surgical reduction of a scoped target using Musk's Algorithm.**
 
-Covers code, architecture, feature flows, UI/UX, and data model. Hardcore mode is opt-in only. Requires verification (tests or localhost + browser) with automatic rollback on failure. One scoped cut per session.
+Requires mechanical evidence. Hard rules against deleting tests or security code. Hardcore mode is opt-in only. One scoped cut per session.
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 ```
 
 [![skills.sh](https://skills.sh/b/pedroknigge/musk-algorithm-code-minimizer)](https://skills.sh/pedroknigge/musk-algorithm-code-minimizer)
-
-Deletion rampage calibrated to ~10% add-back. Preserves essential scalability, maintainability, resilience, and data integrity. Never deletes or weakens existing tests without explicit approval.
 
 ## Install
 
@@ -24,7 +22,7 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 npx skills update musk-algorithm-code-minimizer -g -y
 ```
 
-If update hangs, force a clean reinstall:
+If update hangs:
 
 ```bash
 npx skills remove musk-algorithm-code-minimizer -g -y
@@ -33,11 +31,9 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 
 ## Use
 
-- "minimiza este repo"
-- "aplica algoritmo musk"
-- "hardcore" / "modo cafeinado" (explicit opt-in for maximum intensity)
+Point it at a single module, feature, or command. Example: "minimize only orderfield/scripts/of/ while keeping WAL tests intact".
 
-Point it at a bounded scope. It reduces to essential expression with verification and rollback.
+Hardcore mode only on explicit request.
 
 ## License
 
