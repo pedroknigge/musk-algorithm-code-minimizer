@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.3 - 2026-11-27
+
+- Added Preflight & Safety Protocol: check dirty git state, create atomic checkpoints before deleting, and establish a green verification baseline first.
+- Protected persisted DB schemas, applied migrations, and public API/wire contracts under Hard Rules (propose expand/contract plans instead of destructive cuts).
+- Added dynamic & external caller verification (reflection, framework conventions, webhooks, crons, SDK/CLI exports, CI/CD) to prevent static dead-code false positives.
+- Hardened localhost verification: added `.env`/production side-effect guard, explicit fallback when external services block boot, and mandatory process teardown.
+- Resolved internal contradictions: aligned to all 5 explicit Musk steps (Question, Delete, Simplify/Optimize, Accelerate, Automate), reframed ~10% add-back as a diagnostic signal rather than a quota, and clarified removal of tests exclusively covering verified-dead/deleted features.
+- Sharpened Hardcore Mode around aggressively ambitious first-principles / physics-limit reduction targets while keeping all safety invariants.
+- Optimized frontmatter `description` for skill triggering, removed duplicated prose across `SKILL.md`, and cleaned up duplicate install block + Hardcore triggers in `README.md`.
+
 ## 0.8.2 - 2026-11-27
 
 - Live verification: launch the application on localhost on a free port for any runnable app (not only UI/UX). Check that the process starts and main functional paths respond. Automatic rollback on failure.
