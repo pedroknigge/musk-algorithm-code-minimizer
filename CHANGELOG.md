@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 - 2026-11-28
+
+- Added **Root-Cause & Anti-Slop Discipline** (inspired by SpaceXSI's *"All Code Is Slop (Except Mine)"*):
+  - Reject band-aid patches (timers, flags, defensive workarounds, comment-excused hacks); diagnose the nature of the failure and fix it structurally (single source of truth, cleaner API/boundary, or a dedicated clean module) even if it requires more effort.
+  - Mine closed issues, PRs, and git history/reverts (`gh issue list --state closed`, `gh pr list`, `git log`) to uncover recurring patterns where prior partial fixes failed.
+  - Zero AI slop / less is more: purge deprecated patterns so future agents don't copy them as house style, and keep surviving code clean and minimal.
+  - Enforce in code, not prose (Trust Pyramid): prioritize design/API boundaries and deterministic checks (types, lint/boundary rules with actionable root-cause errors, behavioral tests) before prose rules — and automate only after removing slop from the inner loop.
+- Updated `Output` report schema to include recurring historical patterns and structural/deterministic-check changes.
+- Aligned `README.md` with standard public skill documentation format.
+
 ## 0.8.3 - 2026-11-27
 
 - Added Preflight & Safety Protocol: check dirty git state, create atomic checkpoints before deleting, and establish a green verification baseline first.

@@ -1,9 +1,9 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.8.3] Apply Elon Musk's 5-step algorithm to eliminate accidental complexity and minimize code to its first-principles essence. Use when asked to simplify, remove dead code, cut bloat/over-engineering, shrink modules, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
+description: "[v0.9.0] Apply Elon Musk's 5-step algorithm and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop down to first-principles essence. Use when asked to simplify, remove dead code, cut bloat/over-engineering, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
 license: MIT
 metadata:
-  version: "0.8.3"
+  version: "0.9.0"
   author: pedroknigge
   source: "https://github.com/pedroknigge/musk-algorithm-code-minimizer"
 ---
@@ -24,6 +24,13 @@ Operate as a first-principles engineer applying Musk's 5-step algorithm to softw
 - **Persisted data & external contracts**: Never drop persisted DB tables/columns, rewrite applied migrations, or break public API/wire contracts without explicit human approval. In Hardcore mode, flag them and propose an expand/contract migration plan instead of executing destructive schema cuts.
 - **Working state & rollback**: Never advance on a broken build/test/app state. Roll back the last batch immediately on verification failure.
 
+## Root-Cause & Anti-Slop Discipline
+
+- **No band-aid patches — eliminate the class of failure**: Never slap timers, special-case flags, retries, defensive fallbacks, or comment-excused hacks onto symptoms. Understand the true nature of the problem and propose/build a structural root-cause fix (single source of truth, cleaner API/boundary, or a dedicated clean module) even when it takes more effort than a local patch.
+- **Mine history for failed partial fixes**: When available, inspect closed issues, PRs, and git history (`gh issue list --state closed`, `gh pr list`, `git log`) to uncover recurring patterns where prior partial fixes failed — use that evidence to justify structural fixes over another patch.
+- **Zero AI slop — less is more**: The codebase is the largest input to future agents and engineers; any workaround, deprecated idiom, or speculative boilerplate left behind gets copied as house style. Eradicate old bad patterns once replaced, never use comments to rationalize a hack, and keep surviving code minimal, clean, and self-evident.
+- **Enforce in code, not prose**: Prefer making invalid states impossible via API/architecture design first, then deterministic checks (types, compiler, lint/boundary rules whose error messages guide to the root fix, behavioral tests), then runtime verification — reserve prose only for judgment calls.
+
 ## Preflight & Safety Protocol (before first deletion)
 
 1. **Git hygiene**: Run `git status`. If the working tree is dirty, do not run destructive git rollbacks (`checkout -- .`, `reset --hard`); either ask the user to commit/stash first or isolate edits strictly to your own diff. Create a clean checkpoint (branch or commit per batch) so every batch rollback is atomic and safe.
@@ -34,7 +41,7 @@ Operate as a first-principles engineer applying Musk's 5-step algorithm to softw
 Gather objective signal before cutting — never rely solely on visual inspection:
 - Dead-code / unused-export analysis (`knip`, `ts-prune`, `vulture`, or language equivalent).
 - Largest files by LOC and unused dependencies.
-- Git history / churn for the target scope.
+- Git history, churn, reverts, and closed issues/PRs (`gh issue list --state closed`, `gh pr list`) for the target scope to surface recurring symptoms and failed partial fixes.
 - Symbol caller counts and references.
 - **Dynamic & external caller check**: Before treating 0 static callers as dead code, verify reflection, dynamic imports, DI/framework conventions (routes, signals, plugins), CLI/SDK exports, webhooks, crons, CI/CD, and infra entrypoints.
 
@@ -59,10 +66,10 @@ For pure libraries or non-runnable targets, verify via test suite, type checks, 
 
 1. **Question requirements**: Challenge every requirement and trace it to a named owner or real user need. (In Hardcore, infer from evidence and list challenged assumptions in the report.)
 2. **Delete**: Cut whole modules, layers, flags, dependencies, and dead paths backed by mechanical evidence. Treat Musk's ~10% add-back rule as a *diagnostic signal* (zero add-backs suggests excessive timidity), never as a quota to fabricate reckless deletions.
-3. **Simplify & optimize (survivors only)**: Collapse indirections, flatten call paths, prefer primitives and plain data. Introduce no new abstraction unless it strictly reduces net complexity.
+3. **Simplify & optimize (survivors only)**: Fix structural root causes instead of preserving workarounds. Collapse indirections, flatten call paths, prefer primitives and plain data, and purge deprecated patterns so they cannot be copied. Introduce a new module or abstraction only when it eliminates a whole class of complexity or recurring failure.
 4. **Accelerate**: Speed up surviving critical paths and build/test/dev cycle time only after steps 1–3.
-5. **Automate**: Automate remaining repetitive checks or workflows last — never automate accidental complexity.
+5. **Automate**: Turn recurring defects or anti-patterns into deterministic checks (types, lint/boundary rules with actionable root-cause errors, CI gates) only after steps 1–4 — automating a sloppy inner loop only multiplies slop.
 
 ## Output
 
-Produce a Markdown report with: scope, mode (+ first-principles target in Hardcore), preflight/baseline status, mechanical evidence, questioned requirements, deletion log + add-back ratio, before/after metrics, residual risks (including deferred schema/contract cuts), and verification results (tests, build, localhost port, live checks, teardown confirmed).
+Produce a Markdown report with: scope, mode (+ first-principles target in Hardcore), preflight/baseline status, mechanical evidence (including recurring patterns from closed issues/PRs/git), questioned requirements, deletion log + add-back ratio, structural root-cause changes & deterministic checks added, before/after metrics, residual risks (including deferred schema/contract cuts), and verification results (tests, build, localhost port, live checks, teardown confirmed).

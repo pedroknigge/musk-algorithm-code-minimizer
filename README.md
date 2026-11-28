@@ -1,6 +1,6 @@
 # musk-algorithm-code-minimizer
 
-**Eliminate accidental complexity and shrink code to its first-principles essence** — using Elon Musk's 5-step algorithm, backed by mechanical evidence, live verification, and automatic rollback.
+**Eliminate accidental complexity, band-aid patches, and AI slop down to first-principles essence** — using Elon Musk's 5-step algorithm, root-cause engineering, mechanical evidence, live verification, and automatic rollback.
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
@@ -12,7 +12,7 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
     ┌─────────────────────────────────┐
     │  1. question every requirement  │
     │  2. delete the part or process  │
-    │  3. simplify only survivors     │
+    │  3. simplify · fix root causes  │
     │  4. accelerate · 5. automate    │
     └─────────────────────────────────┘
          m u s k   a l g o r i t h m
@@ -20,15 +20,14 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
            the best part is no part
 ```
 
-Pre-1.0 (`0.8.3`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
+Pre-1.0 (`0.9.0`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
 
-Every deletion requires **mechanical evidence** (dead-code tools, LOC, unused deps, git churn, caller counts + dynamic/external entrypoint checks) and a clean git baseline before touching a single line.
+Every change requires **mechanical evidence** (dead-code tools, LOC, unused deps, git churn, closed issues/PRs for recurring failed patches, caller counts + dynamic/external entrypoint checks) and a clean git baseline before touching a single line.
 
-**Hard Rules (never broken in any mode):**
-- Never delete or weaken tests covering surviving behavior without explicit approval.
-- Never weaken auth, validation, rate limits, concurrency locks, or security boundaries.
-- Never drop persisted DB tables/columns, applied migrations, or public API/wire contracts destructively.
-- Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on any failure.
+**Core Discipline:**
+- **Root-cause over band-aids:** Understand the real nature of recurring issues (checking closed issues/PRs and git history) and eliminate the entire class of failure structurally — even if it takes a cleaner module or boundary — instead of piling on workarounds.
+- **Zero AI slop (less is more):** Purge deprecated patterns and comment-excused hacks so future agents don't copy them as house style. Prefer enforceable design, types, and lint/boundary checks over prose rules.
+- **Hard Rules (never broken in any mode):** Never weaken surviving tests, security/auth/locks, or destructively alter persisted DB schemas/public contracts. Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on any failure.
 
 Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).
 
@@ -61,7 +60,7 @@ In any supported agent:
 - `/musk-algorithm-code-minimizer`
 - “minimize `src/billing` using the Musk algorithm”
 - “elimina código muerto y complejidad accidental en este módulo”
-- “simplify this feature to first principles”
+- “fix this recurring bug at its root cause — no patches”
 - “modo hardcore — reduce todo el repo al mínimo esencial”
 - “modo cafeinado” / “sin preguntas”
 
