@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1 - 2026-11-28
+
+- Guarded against over-engineering in structural fixes: explicitly required that **net system complexity must strictly decrease** before creating any new module or boundary.
+- Scoped deterministic checks/lint rules strictly to **Step 5** and **proven recurring failures** — preventing speculative rule creation during clean refactors.
+
 ## 0.9.0 - 2026-11-28
 
 - Added **Root-Cause & Anti-Slop Discipline** (inspired by SpaceXSI's *"All Code Is Slop (Except Mine)"*):

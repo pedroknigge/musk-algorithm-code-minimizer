@@ -20,7 +20,7 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
            the best part is no part
 ```
 
-Pre-1.0 (`0.9.0`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
+Pre-1.0 (`0.9.1`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
 
 Every change requires **mechanical evidence** (dead-code tools, LOC, unused deps, git churn, closed issues/PRs for recurring failed patches, caller counts + dynamic/external entrypoint checks) and a clean git baseline before touching a single line.
 
