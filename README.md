@@ -1,34 +1,87 @@
-# Musk Algorithm Code Minimizer
+# musk-algorithm-code-minimizer
 
-**[v0.8.3] First-principles surgical reduction using Elon Musk's 5-step algorithm.**
-
-Eliminates accidental complexity backed by mechanical evidence, strict safety invariants (tests, security, persisted data, external contracts), git-safe checkpoints, and live localhost verification with automatic rollback.
-
-[![skills.sh](https://skills.sh/b/pedroknigge/musk-algorithm-code-minimizer)](https://skills.sh/pedroknigge/musk-algorithm-code-minimizer)
-
-## Install
+**Eliminate accidental complexity and shrink code to its first-principles essence** — using Elon Musk's 5-step algorithm, backed by mechanical evidence, live verification, and automatic rollback.
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 ```
 
-## Update
+[![skills.sh](https://skills.sh/b/pedroknigge/musk-algorithm-code-minimizer)](https://skills.sh/pedroknigge/musk-algorithm-code-minimizer)
+
+```
+    ┌─────────────────────────────────┐
+    │  1. question every requirement  │
+    │  2. delete the part or process  │
+    │  3. simplify only survivors     │
+    │  4. accelerate · 5. automate    │
+    └─────────────────────────────────┘
+         m u s k   a l g o r i t h m
+            ── code minimizer ──
+           the best part is no part
+```
+
+Pre-1.0 (`0.8.3`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
+
+Every deletion requires **mechanical evidence** (dead-code tools, LOC, unused deps, git churn, caller counts + dynamic/external entrypoint checks) and a clean git baseline before touching a single line.
+
+**Hard Rules (never broken in any mode):**
+- Never delete or weaken tests covering surviving behavior without explicit approval.
+- Never weaken auth, validation, rate limits, concurrency locks, or security boundaries.
+- Never drop persisted DB tables/columns, applied migrations, or public API/wire contracts destructively.
+- Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on any failure.
+
+Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).
+
+## 📦 Install (all your agents, all projects)
+
+```bash
+npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
+```
+
+`-g` = global (home directory, every project). Omit it to install only in the current repo. `-y` skips prompts. The CLI auto-detects installed agents and **symlinks** them to one copy, so updates are a single pull.
+
+This repo is a valid Agent Skill (`SKILL.md` at the root) per [agentskills.io](https://agentskills.io/specification).
+
+## 🔄 Update
 
 ```bash
 npx skills update musk-algorithm-code-minimizer -g -y
 ```
 
-If update hangs:
+Or update every installed skill:
 
 ```bash
-npx skills remove musk-algorithm-code-minimizer -g -y
-npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
+npx skills update -g -y
 ```
 
-## Modes
+## 🧭 Use
 
-- **Normal Mode (default)**: Interactive, single bounded cut (module, feature folder, command, or directory).
-- **Hardcore Mode (opt-in)**: Trigger explicitly with `"hardcore"`, `"modo cafeinado"`, or `"sin preguntas"`. Attacks the full scope (code, architecture, flows, UI/UX, data model) toward the first-principles minimum while still enforcing all Hard Rules, baseline checks, and localhost verification with rollback.
+In any supported agent:
+
+- `/musk-algorithm-code-minimizer`
+- “minimize `src/billing` using the Musk algorithm”
+- “elimina código muerto y complejidad accidental en este módulo”
+- “simplify this feature to first principles”
+- “modo hardcore — reduce todo el repo al mínimo esencial”
+- “modo cafeinado” / “sin preguntas”
+
+**Modes:**
+- **Normal Mode (default, interactive):** One bounded cut per session (a single module, feature folder, command, or directory). Asks minimum questions only when the target or must-keeps are unclear.
+- **Hardcore Mode (opt-in only):** Trigger explicitly with `"hardcore"`, `"modo cafeinado"`, or `"sin preguntas"`. Unlocks the full scope (code, architecture, flows, UI/UX, data model) in one session with an aggressively ambitious first-principles reduction target — while still enforcing all Hard Rules, baseline checks, and live verification with rollback.
+
+## ⚡ One-off without installing
+
+```bash
+npx skills use pedroknigge/musk-algorithm-code-minimizer
+```
+
+## 📁 Manual copy (no Node)
+
+```bash
+git clone https://github.com/pedroknigge/musk-algorithm-code-minimizer.git ~/.grok/skills/musk-algorithm-code-minimizer
+```
+
+Symlink or copy that folder into the skills directory of each agent you use (`~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, `~/.agents/skills/`, …). Prefer `npx skills add` so updates stay one command.
 
 ## License
 
