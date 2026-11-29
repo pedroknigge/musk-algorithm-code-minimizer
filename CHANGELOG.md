@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 - 2026-11-28
+
+- Added **Order-of-Magnitude (10x–100x) Framing & Full-Surface Audit**: measure baselines vs. first-principles limits across **code/deps**, **CI/build/compilation/test cycle time**, **runtime speed & efficiency**, **disk/bundle/artifact footprint**, and **terminal/log/prose AI slop** instead of settling for 5% micro-tweaks.
+- Added explicit **Audit Mode (read-only)** alongside Normal and Hardcore modes so users can run a full-project 10x–100x diagnosis with ranked levers before executing cuts.
+- Expanded `Step 1`, `Step 2`, `Step 4 (Accelerate)`, and `Output` to track multi-axis before/after metrics and ranked 1–2 order of magnitude levers.
+
 ## 0.9.1 - 2026-11-28
 
 - Guarded against over-engineering in structural fixes: explicitly required that **net system complexity must strictly decrease** before creating any new module or boundary.

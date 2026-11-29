@@ -1,6 +1,6 @@
 # musk-algorithm-code-minimizer
 
-**Eliminate accidental complexity, band-aid patches, and AI slop down to first-principles essence** — using Elon Musk's 5-step algorithm, root-cause engineering, mechanical evidence, live verification, and automatic rollback.
+**Eliminate accidental complexity, band-aid patches, and AI slop — chasing 1–2 orders of magnitude (10x–100x) gains** across code, CI/build times, runtime speed, disk/bundle footprint, and terminal/prose bloat using Elon Musk's 5-step algorithm.
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
@@ -10,8 +10,8 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 
 ```
     ┌─────────────────────────────────┐
-    │  1. question every requirement  │
-    │  2. delete the part or process  │
+    │  1. question · 10x–100x target  │
+    │  2. delete parts & ai slop      │
     │  3. simplify · fix root causes  │
     │  4. accelerate · 5. automate    │
     └─────────────────────────────────┘
@@ -20,13 +20,14 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
            the best part is no part
 ```
 
-Pre-1.0 (`0.9.1`). An Agent Skill for surgical code and architecture reduction. Not a blind formatter and not a greenfield feature builder.
+Pre-1.0 (`0.10.0`). An Agent Skill for order-of-magnitude audits and surgical code/system reduction. Not a blind formatter and not a greenfield feature builder.
 
-Every change requires **mechanical evidence** (dead-code tools, LOC, unused deps, git churn, closed issues/PRs for recurring failed patches, caller counts + dynamic/external entrypoint checks) and a clean git baseline before touching a single line.
+Every finding and cut requires **mechanical evidence** across every relevant axis — code/deps, CI & build/compilation times, runtime speed & efficiency, disk/bundle/artifact size, terminal/log/prose AI slop, and closed issues/PRs/git history — backed by a clean git baseline before touching a single line.
 
 **Core Discipline:**
-- **Root-cause over band-aids:** Understand the real nature of recurring issues (checking closed issues/PRs and git history) and eliminate the entire class of failure structurally — even if it takes a cleaner module or boundary — instead of piling on workarounds.
-- **Zero AI slop (less is more):** Purge deprecated patterns and comment-excused hacks so future agents don't copy them as house style. Prefer enforceable design, types, and lint/boundary checks over prose rules.
+- **Think in orders of magnitude (10x–100x):** Measure real baselines vs. the first-principles limit instead of settling for 5% micro-tweaks.
+- **Root-cause over band-aids:** Mine closed issues/PRs and git history for recurring failed patches and eliminate the entire class of failure structurally — only introducing a new module/boundary when **net system complexity strictly decreases**.
+- **Zero AI slop (less is more):** Purge deprecated patterns, comment-excused hacks, and noisy terminal/log walls so future agents don't copy them. Enforce proven recurring failures in code/checks (Step 5), not prose.
 - **Hard Rules (never broken in any mode):** Never weaken surviving tests, security/auth/locks, or destructively alter persisted DB schemas/public contracts. Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on any failure.
 
 Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).
@@ -58,6 +59,7 @@ npx skills update -g -y
 In any supported agent:
 
 - `/musk-algorithm-code-minimizer`
+- “audita el proyecto y dime cómo mejorarlo 1–2 órdenes de magnitud en velocidad, CI, compilación, espacio en disco y ruido en terminal”
 - “minimize `src/billing` using the Musk algorithm”
 - “elimina código muerto y complejidad accidental en este módulo”
 - “fix this recurring bug at its root cause — no patches”
@@ -65,8 +67,9 @@ In any supported agent:
 - “modo cafeinado” / “sin preguntas”
 
 **Modes:**
-- **Normal Mode (default, interactive):** One bounded cut per session (a single module, feature folder, command, or directory). Asks minimum questions only when the target or must-keeps are unclear.
-- **Hardcore Mode (opt-in only):** Trigger explicitly with `"hardcore"`, `"modo cafeinado"`, or `"sin preguntas"`. Unlocks the full scope (code, architecture, flows, UI/UX, data model) in one session with an aggressively ambitious first-principles reduction target — while still enforcing all Hard Rules, baseline checks, and live verification with rollback.
+- **Audit Mode (read-only):** Measure baselines across code, CI/build/test times, runtime speed, disk/bundle size, and terminal/prose slop, and return ranked **10x–100x** levers before editing.
+- **Normal Mode (default when editing, interactive):** One bounded cut per session (a single module, feature folder, pipeline, command, or directory). Asks minimum questions only when the target or must-keeps are unclear.
+- **Hardcore Mode (opt-in only):** Trigger explicitly with `"hardcore"`, `"modo cafeinado"`, or `"sin preguntas"`. Unlocks the full scope (code, architecture, flows, UI/UX, data model, CI/build, runtime, disk, terminal/prose) in one session chasing **10x–100x** first-principles reduction — while still enforcing all Hard Rules, baseline checks, and live verification with rollback.
 
 ## ⚡ One-off without installing
 
