@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 - 2026-11-28
+
+- Rewrote `SKILL.md` completely in **ASD-STE100 Simplified Technical English**: short active-voice sentences, imperative instructions, unambiguous vocabulary, and zero idioms or fluff.
+- Added **"We make everything easier for people."** as the core first-principles north star: every analysis, feature simplification, and optimization must make the system easier to use, easier to maintain, faster to operate, and less prone to error (explicitly rejecting clever code-golf cuts that hurt human clarity).
+- Updated `README.md` to reflect the core principle and ASD-STE100 style.
+
 ## 0.10.2 - 2026-11-28
 
 - Integrated four universal optimization patterns (inspired by production practices in `tinyhumansai/openhuman`) directly into Steps 2, 4, and 5 without adding bloat:

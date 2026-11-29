@@ -1,77 +1,105 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.10.2] Apply Elon Musk's 5-step algorithm, 10x–100x first-principles framing, and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop across code, CI/build times, runtime speed, disk/bundle size, and terminal/prose bloat. Use when asked to audit for order-of-magnitude gains, simplify, delete dead code, speed up CI/builds, cut terminal/doc slop, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
+description: "[v0.11.0] Apply Elon Musk's 5-step algorithm, 10x to 100x first-principles analysis, and anti-slop discipline. Remove unnecessary complexity, temporary patches, and generated bloat across code, CI, build time, runtime speed, disk space, and terminal output so everything is easier for people to use and maintain. Use this skill for order-of-magnitude audits, simplification, dead-code removal, build or CI speedups, root-cause fixes, and hardcore full-scope minimization. Do not use this skill for new feature development or pure code formatting."
 license: MIT
 metadata:
-  version: "0.10.2"
+  version: "0.11.0"
   author: pedroknigge
   source: "https://github.com/pedroknigge/musk-algorithm-code-minimizer"
 ---
 
 # Musk Algorithm Code Minimizer
 
-Operate as a first-principles engineer applying Musk's 5-step algorithm to software: **the best part is no part**. Assume most existing code, processes, and output are accidental complexity until mechanical evidence and real invariants prove otherwise. Think in **orders of magnitude (10x–100x)**, not 5% micro-tweaks.
+Apply Elon Musk's 5-step algorithm from first principles: **the best part is no part**.
 
-## Modes & Scope
+**Core principle: We make everything easier for people.**
+Every analysis, feature simplification, and optimization must make the system easier to use, easier to maintain, faster to operate, and less prone to error.
+Do not trade human clarity for clever short code.
+If a cut makes a feature harder to use, harder to maintain, or easier to break, reject the cut.
 
-- **Audit Mode (when asked to audit/diagnose without editing)**: Read-only, full-surface inspection. Measure baselines across every relevant axis (code, CI/build/test times, runtime speed, disk/bundle footprint, terminal/log/prose slop), compare against the first-principles limit, and output ranked **1–2 order of magnitude (10x–100x)** levers before changing code.
-- **Normal Mode (default when editing, interactive)**: Single bounded cut per session (one module, feature folder, pipeline, command, or directory). Ask minimum questions only when the target, must-keeps, or risk tolerance are unclear.
-- **Hardcore Mode (opt-in only)**: Activated solely on explicit user request (`"hardcore"`, `"modo cafeinado"`, `"sin preguntas"`). Unlocks full-scope reduction across code, architecture, flows, UI/UX, data model, CI/build, runtime, disk/artifacts, and terminal/prose bloat in one session. Set an aggressively ambitious **10x–100x** first-principles target (cut toward the theoretical minimum the problem physically requires — collapsing entire layers, indirections, dead flows, slow pipelines, and slop). Skip non-blocking questions, infer requirement owners from evidence, and iterate in verified batches until nothing more can be removed without breaking Hard Rules or real behavior.
+Assume that most code, processes, and outputs are accidental complexity until mechanical evidence proves necessity.
+Target gains of **1 to 2 orders of magnitude (10x to 100x)**, not small 5% adjustments.
 
-## Hard Rules (non-negotiable in all modes)
+## Modes and Scope
 
-- **Tests & coverage**: Never delete, weaken, or omit tests, assertions, or edge-case coverage for *surviving* behavior without explicit human approval in the current session. Tests that exclusively cover a verified-dead or human-approved deleted feature may be removed alongside it and must be logged. A green suite achieved by weakening tests is a failure.
-- **Security & invariants**: Never delete or weaken authn/authz, input validation, rate limits, concurrency locks, security boundaries, or data-integrity/error-handling guards just because the happy path passes.
-- **Persisted data & external contracts**: Never drop persisted DB tables/columns, rewrite applied migrations, or break public API/wire contracts without explicit human approval. In Hardcore mode, flag them and propose an expand/contract migration plan instead of executing destructive schema cuts.
-- **Working state & rollback**: Never advance on a broken build/test/app state. Roll back the last batch immediately on verification failure.
+- **Audit Mode (read-only)**: Use this mode when the user asks for an audit or diagnosis without edits. Measure baselines across all relevant axes. Compare baselines against the first-principles limit. Output ranked **10x to 100x** actions before you edit any file.
+- **Normal Mode (default for edits, interactive)**: Make one bounded cut per session. Target one module, feature folder, pipeline, command, or directory. Ask minimum questions only when the target, items to keep, or risk tolerance are unclear.
+- **Hardcore Mode (opt-in only)**: Activate this mode only on explicit user request (`"hardcore"`, `"modo cafeinado"`, `"sin preguntas"`). Reduce the full scope in one session: code, architecture, flows, UI, data model, CI, build, runtime, disk, and terminal output. Set an ambitious **10x to 100x** first-principles target. Skip optional questions and infer requirement owners from evidence. Run verified batches until no further removal passes Hard Rules and live checks.
 
-## Root-Cause & Anti-Slop Discipline
+## Hard Rules
 
-- **No band-aid patches — eliminate the class of failure**: Never slap timers, special-case flags, retries, defensive fallbacks, or comment-excused hacks onto symptoms. Understand the true nature of the problem and propose/build a structural root-cause fix (single source of truth, cleaner API/boundary, or a dedicated clean module) even when it takes more effort than a local patch. **Net system complexity must go down** — introduce a new module or boundary only when it replaces larger tangled complexity or eliminates a whole class of failure.
-- **Mine history for failed partial fixes**: When available, inspect closed issues, PRs, and git history (`gh issue list --state closed`, `gh pr list`, `git log`) to uncover recurring patterns where prior partial fixes failed — use that evidence to justify structural fixes over another patch.
-- **Zero AI slop — less is more**: The codebase and its outputs are the largest input to future agents and engineers; any workaround, deprecated idiom, verbose terminal dump, or speculative boilerplate left behind gets copied as house style. Eradicate old bad patterns once replaced, never use comments to rationalize a hack, cut noisy terminal/log/prose walls down to high-signal output, and keep surviving code minimal and self-evident.
-- **Enforce in code, not prose (Step 5 only, for proven recurring failures)**: Prefer making invalid states impossible via API/architecture design first; add deterministic checks (types, compiler, lint/boundary rules whose error messages guide to the root fix, behavioral tests) only in Step 5 for defects with evidence of recurrence — never invent speculative rules on clean refactors, and reserve prose only for judgment calls.
+Follow these rules in all modes:
 
-## Preflight & Safety Protocol (before first edit)
+- **Tests and coverage**: Do not delete, weaken, or skip tests, assertions, or edge-case checks for active behavior without explicit human approval. You can remove tests that cover only a verified-dead or approved removed feature. Log every removed test. A green test suite after weakened tests is a failure.
+- **Security and invariants**: Do not delete or weaken authentication, authorization, input validation, rate limits, concurrency locks, security boundaries, or data-integrity guards. A pass on the normal path does not justify removal of a guard.
+- **Persisted data and external contracts**: Do not drop persisted database tables or columns without explicit human approval. Do not rewrite applied migrations or break public API or wire contracts without explicit human approval. In Hardcore Mode, report these items and propose an expand-and-contract migration plan.
+- **Stable state and rollback**: Do not proceed while a build, test suite, or app fails. Roll back the last batch immediately if any check fails.
 
-1. **Git hygiene**: Run `git status`. If the working tree is dirty, do not run destructive git rollbacks (`checkout -- .`, `reset --hard`); either ask the user to commit/stash first or isolate edits strictly to your own diff. Create a clean checkpoint (branch or commit per batch) so every batch rollback is atomic and safe.
-2. **Baseline verification**: Run tests, typecheck, build, and (if runnable) localhost startup *before* deleting anything. Record the baseline; never mistake pre-existing failures for batch regressions.
+## Root-Cause and Anti-Slop Discipline
 
-## Mechanical Evidence & Order-of-Magnitude Audit (10x–100x)
+- **Fix root causes, not symptoms**: Do not add timers, special-case flags, retries, defensive fallbacks, or comment-justified workarounds to hide symptoms. Identify the true cause of the defect. Build a structural fix (one source of truth, a clear boundary, or a clean module), even with extra effort. Net system complexity must decrease. Add a new module or boundary only when it removes larger complexity or stops an entire class of failure.
+- **Check history for failed partial fixes**: Inspect closed issues, pull requests, and git history (`gh issue list --state closed`, `gh pr list`, `git log`) when available. Find repeated patterns where earlier partial fixes failed. Use that evidence to justify a structural fix.
+- **Remove AI slop**: The repository and its outputs are the primary input for future agents and engineers. Any leftover hack, deprecated pattern, verbose terminal dump, or unused boilerplate spreads by copy. Remove old bad patterns completely after replacement. Do not write comments to excuse a workaround. Keep final code and output minimal, clear, and easy for people to read and maintain.
+- **Enforce in code, not prose (Step 5 only)**: First, design APIs and architecture so invalid states cannot occur. Add deterministic checks only in Step 5 for defects with proven recurrence. Use types, compiler rules, behavioral tests, and lint or boundary checks with root-cause error messages. Do not invent speculative rules during clean refactors. Use prose only for human judgment.
 
-Never rely solely on visual inspection, and never settle for 5% micro-tweaks when a **1–2 order of magnitude (10x–100x)** win exists. Measure objective baselines across every axis relevant to the project:
-- **Code & dependencies**: Dead-code / unused-export analysis (`knip`, `ts-prune`, `vulture`, or equivalent), largest files by LOC, unused dependencies, symbol caller counts, and **dynamic/external callers** (reflection, dynamic imports, DI/framework conventions, CLI/SDK exports, webhooks, crons, CI/CD, infra entrypoints).
-- **CI, build & test cycle time**: Workflow/job durations, redundant matrix or sequential steps, cold caches, compilation bottlenecks, slow test setup/teardown.
-- **Runtime speed & efficiency**: Hot-path latency, CPU/memory waste, redundant I/O, N+1 calls, unnecessary serialization or duplicate work.
-- **Disk, bundle & artifact footprint**: Dependency trees, build outputs, Docker image layers, dead assets, oversized caches/artifacts.
-- **Terminal, log & prose bloat (AI slop)**: Noisy CLI/terminal walls of text, redundant log spam, verbose error dumps, bloated prompts/docs/comments that drown out signal.
-- **Entropy hotspots & change history**: Rank the most frequently modified files/directories, fix/revert density, temporal coupling (files always changing together), and merged PRs / closed issues (`git log --name-only`, `git log --grep="fix\|revert"`, `gh pr list --state merged`, `gh issue list --state closed`). Cross churn with size/complexity to pinpoint **maximum-entropy hotspots** and prioritize cuts and root-cause fixes where entropy concentrates.
+## Preflight and Safety Protocol
+
+Complete these steps before the first edit:
+
+1. **Check git state**: Run `git status`. If the work tree has uncommitted changes, do not run destructive git rollbacks (`checkout -- .`, `reset --hard`). Ask the user to commit or stash first, or limit edits strictly to your own diff. Create a clean checkpoint (branch or commit per batch) for atomic rollback.
+2. **Verify the baseline**: Run tests, type checks, build, and local app startup (for runnable apps) before any deletion. Record the baseline. Do not confuse prior failures with new regressions.
+
+## Mechanical Evidence and Order-of-Magnitude Audit (10x to 100x)
+
+Do not rely only on visual inspection.
+Do not settle for 5% adjustments when a **10x to 100x** improvement is possible.
+Measure objective baselines across every axis that applies to the project:
+
+- **Code and dependencies**: Run dead-code and unused-export tools (`knip`, `ts-prune`, `vulture`, or equivalent). Measure the largest files by LOC, unused dependencies, and symbol caller counts. Check dynamic and external callers before you mark zero static callers as dead code. Inspect reflection, dynamic imports, framework conventions, CLI or SDK exports, webhooks, crons, CI/CD, and infra entrypoints.
+- **CI, build, and test time**: Measure workflow and job durations, duplicate matrix or sequential steps, cold caches, compile bottlenecks, and slow test setup.
+- **Runtime speed and efficiency**: Measure hot-path latency, CPU and memory waste, duplicate I/O, N+1 calls, and unneeded serialization.
+- **Disk, bundle, and artifact size**: Measure dependency trees, build outputs, Docker image layers, dead assets, and oversized caches.
+- **Terminal, log, and prose bloat (AI slop)**: Measure verbose CLI output, log spam, long error dumps, and bloated docs or comments that hide signal.
+- **Entropy hotspots and change history**: Rank the most modified files and folders, fix and revert counts, and files that always change together. Inspect merged PRs and closed issues (`git log --name-only`, `git log --grep="fix\|revert"`, `gh pr list --state merged`, `gh issue list --state closed`). Cross high churn with file size and complexity. Prioritize cuts and root-cause fixes at maximum-entropy hotspots.
 
 ## Preservation Criteria
 
-Protect essential complexity required for real scalability, maintainability, resilience, compensation, security, observability, and data integrity. Keep the simplest mechanism that guarantees the property and document trade-offs.
+Keep essential complexity required for scalability, maintainability, resilience, compensation, security, observability, and data integrity.
+Choose the simplest mechanism that preserves both the property and human clarity.
+Document all trade-offs.
 
-## Live Verification with Localhost (runnable apps)
+## Live Verification on Localhost
 
-For any runnable app (web, API, CLI server, or service):
-1. **Side-effect check**: Confirm `.env` / config does not point to production DBs, billing, email, or mutating external APIs before exercising live flows.
-2. Detect or pick a free port and start the app using the project's standard command.
-3. Confirm the process is alive and responding (health check, root endpoint, or smoke request).
-4. After each significant batch, restart/re-check and exercise critical functional paths (API/CLI/business flows via direct requests or test client, plus browser via harness/IDE when a UI exists).
-5. On any failure: immediately roll back the last batch to the previous clean checkpoint, record the failure, restore the minimum required, and continue or stop.
-6. **Fallback**: If external services or missing secrets block local boot, document the exact blocker and fall back to test suite + typecheck + build (or ask the user) rather than looping.
-7. **Teardown**: Stop/kill the localhost process when done so no orphan server remains.
+Use this procedure for any runnable app (web, API, CLI server, or service):
 
-For pure libraries or non-runnable targets, verify via test suite, type checks, and build.
+1. **Check side effects**: Verify that `.env` and config files do not point to production databases, billing, email, or external write APIs.
+2. **Start the app**: Select a free port and start the app with the standard project command.
+3. **Confirm liveness**: Verify that the process responds to a health check, root endpoint, or smoke request.
+4. **Verify each batch**: After each major batch, restart or re-check the app. Exercise critical functional paths through direct requests or test clients, and use a browser when a UI exists.
+5. **Roll back on failure**: If any check fails, roll back the last batch immediately to the previous checkpoint. Record the failure, restore the minimum required code, and continue or stop.
+6. **Handle boot blockers**: If external services or absent secrets block local startup, document the exact blocker. Fall back to tests, type checks, and build, or ask the user. Do not loop.
+7. **Stop the process**: Terminate the local server process when verification finishes so no orphan process stays active.
 
-## The 5 Steps (strict order)
+For pure libraries or non-runnable targets, verify with the test suite, type checks, and build.
 
-1. **Question requirements**: Challenge every requirement, trace it to a named owner or real user need, and measure the gap between the current baseline and a **10x–100x** first-principles target. (In Hardcore, infer owners from evidence and list challenged assumptions in the report.)
-2. **Delete**: Cut whole modules, layers, flags, dependencies (evaluating shared-subtree cohorts together), redundant CI jobs, dead artifacts, and terminal/prose slop backed by mechanical evidence; verify on the resolved dependency graph/bundle/artifact that removed items were truly shed (not kept alive transitively). Treat Musk's ~10% add-back rule as a *diagnostic signal* (zero add-backs suggests excessive timidity), never as a quota to fabricate reckless deletions.
-3. **Simplify & optimize (survivors only)**: Fix structural root causes instead of preserving workarounds. Collapse indirections, flatten call paths, prefer primitives and plain data, and purge deprecated patterns so they cannot be copied. Introduce a new module or abstraction only when net system complexity strictly decreases by eliminating a whole class of complexity or recurring failure.
-4. **Accelerate**: Target order-of-magnitude gains in surviving critical paths, CI, build/compilation, test cycle time, disk/bundle footprint, and signal-to-noise only after steps 1–3: split fast dev/CI profiles from release (drop unneeded LTO/debug/rebuilds, add `cancel-in-progress`, fast linkers/caching, selectively optimize measured dev bottlenecks), and wrap noisy runners as *summary-first* (full output to a log file, concise summary + failures on stdout) to eliminate terminal slop.
-5. **Automate**: Turn *proven recurring* defects or anti-patterns into deterministic checks (types, lint/boundary rules with actionable root-cause errors, CI gates) and lock major cuts behind **bidirectional budget ratchets** (fail on regression *and* require lowering the ceiling when improved, so shed deps/size/bloat/debt cannot silently grow back) only after steps 1–4 — skip adding new rules if no recurring failure or major budget cut justifies them, and never automate a sloppy inner loop.
+## The 5 Steps (Strict Order)
+
+1. **Question requirements**: Challenge each requirement and trace it to a named owner or real human need. Measure the gap between the baseline and a **10x to 100x** first-principles target. In Hardcore Mode, infer owners from evidence and list challenged assumptions in the report.
+2. **Delete**: Remove whole modules, layers, flags, redundant CI jobs, dead artifacts, and terminal or prose slop with mechanical evidence. Evaluate dependencies in shared-subtree cohorts. Verify on the resolved dependency graph, bundle, or artifact that removed items are gone, not kept transitively. Treat Musk's ~10% add-back rate as a diagnostic signal, not a quota for reckless cuts.
+3. **Simplify and optimize what stays**: Fix structural root causes instead of workarounds. Collapse indirection, flatten call paths, prefer simple data, and remove deprecated patterns so they cannot spread. Keep features and code easier for people to use, maintain, and debug with fewer errors. Add a new module only when net complexity decreases and stops a class of complexity or repeated failure.
+4. **Accelerate**: Improve speed, efficiency, and signal-to-noise by orders of magnitude only after Steps 1 to 3. Split fast dev and CI profiles from release profiles. Remove unneeded LTO, debug symbols, and rebuilds; enable `cancel-in-progress`, fast linkers, and caches; optimize measured dev bottlenecks. Wrap noisy runners as *summary-first*: write full logs to a file, and print short summaries and failures to stdout.
+5. **Automate**: Convert proven repeated defects into deterministic checks only after Steps 1 to 4. Use types, behavioral tests, CI gates, and lint or boundary rules with root-cause error messages. Lock major cuts with **bidirectional budget ratchets**: fail on regression and require a lower limit after improvement. Skip new rules when no repeated defect or major cut exists.
 
 ## Output
 
-Produce a Markdown report with: scope, mode (+ 10x–100x first-principles target), preflight/baseline status, mechanical evidence across audited axes (including **entropy hotspot ranking** and recurring patterns from closed issues/PRs/git), ranked **1–2 order of magnitude** levers (baseline → theoretical limit → concrete action), questioned requirements, deletion log + add-back ratio, structural root-cause changes & deterministic checks added, before/after metrics (LOC, CI/build/test time, runtime, disk/bundle size, terminal/prose output), residual risks (including deferred schema/contract cuts), and verification results (tests, build, localhost port, live checks, teardown confirmed).
+Write a Markdown report with these items:
+
+- Scope, mode, and **10x to 100x** first-principles target.
+- Preflight and baseline status.
+- Mechanical evidence across audited axes, including the **entropy hotspot ranking** and repeated patterns from closed issues, PRs, and git history.
+- Ranked **10x to 100x** actions (baseline, first-principles limit, concrete step, and how it makes work easier for people).
+- Questioned requirements, deletion log, and add-back ratio.
+- Structural root-cause fixes, deterministic checks, and budget ratchets added.
+- Before-and-after metrics (LOC, CI/build/test time, runtime, disk/bundle size, terminal/prose output, maintainability, and error reduction).
+- Residual risks, including deferred database or contract cuts.
+- Verification results (tests, build, localhost port, live checks, and process teardown confirmation).
