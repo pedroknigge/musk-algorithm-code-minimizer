@@ -20,14 +20,14 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
            the best part is no part
 ```
 
-Pre-1.0 (`0.10.1`). An Agent Skill for order-of-magnitude audits and surgical code/system reduction. Not a blind formatter and not a greenfield feature builder.
+Pre-1.0 (`0.10.2`). An Agent Skill for order-of-magnitude audits and surgical code/system reduction. Not a blind formatter and not a greenfield feature builder.
 
 Every finding and cut requires **mechanical evidence** across every relevant axis — code/deps, CI & build/compilation times, runtime speed & efficiency, disk/bundle/artifact size, terminal/log/prose AI slop, and **entropy hotspots** (most-modified areas, fix/revert density, temporal coupling, merged PRs, and closed issues) — backed by a clean git baseline before touching a single line.
 
 **Core Discipline:**
-- **Think in orders of magnitude (10x–100x):** Measure real baselines vs. the first-principles limit instead of settling for 5% micro-tweaks.
+- **Think in orders of magnitude (10x–100x):** Measure real baselines vs. the first-principles limit instead of settling for 5% micro-tweaks. Verify real dependency/bundle shedding, split fast dev/CI profiles from release, and lock major cuts behind bidirectional budget ratchets so bloat cannot silently grow back.
 - **Root-cause over band-aids:** Mine closed issues/PRs and git history for recurring failed patches and eliminate the entire class of failure structurally — only introducing a new module/boundary when **net system complexity strictly decreases**.
-- **Zero AI slop (less is more):** Purge deprecated patterns, comment-excused hacks, and noisy terminal/log walls so future agents don't copy them. Enforce proven recurring failures in code/checks (Step 5), not prose.
+- **Zero AI slop (less is more):** Purge deprecated patterns, comment-excused hacks, and noisy terminal/log walls (preferring *summary-first* runners: full logs to disk, concise summary + failures on stdout). Enforce proven recurring failures in code/checks (Step 5), not prose.
 - **Hard Rules (never broken in any mode):** Never weaken surviving tests, security/auth/locks, or destructively alter persisted DB schemas/public contracts. Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on any failure.
 
 Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).

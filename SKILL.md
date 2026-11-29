@@ -1,9 +1,9 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.10.1] Apply Elon Musk's 5-step algorithm, 10x–100x first-principles framing, and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop across code, CI/build times, runtime speed, disk/bundle size, and terminal/prose bloat. Use when asked to audit for order-of-magnitude gains, simplify, delete dead code, speed up CI/builds, cut terminal/doc slop, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
+description: "[v0.10.2] Apply Elon Musk's 5-step algorithm, 10x–100x first-principles framing, and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop across code, CI/build times, runtime speed, disk/bundle size, and terminal/prose bloat. Use when asked to audit for order-of-magnitude gains, simplify, delete dead code, speed up CI/builds, cut terminal/doc slop, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
 license: MIT
 metadata:
-  version: "0.10.1"
+  version: "0.10.2"
   author: pedroknigge
   source: "https://github.com/pedroknigge/musk-algorithm-code-minimizer"
 ---
@@ -67,10 +67,10 @@ For pure libraries or non-runnable targets, verify via test suite, type checks, 
 ## The 5 Steps (strict order)
 
 1. **Question requirements**: Challenge every requirement, trace it to a named owner or real user need, and measure the gap between the current baseline and a **10x–100x** first-principles target. (In Hardcore, infer owners from evidence and list challenged assumptions in the report.)
-2. **Delete**: Cut whole modules, layers, flags, dependencies, redundant CI jobs, dead artifacts, and terminal/prose slop backed by mechanical evidence. Treat Musk's ~10% add-back rule as a *diagnostic signal* (zero add-backs suggests excessive timidity), never as a quota to fabricate reckless deletions.
+2. **Delete**: Cut whole modules, layers, flags, dependencies (evaluating shared-subtree cohorts together), redundant CI jobs, dead artifacts, and terminal/prose slop backed by mechanical evidence; verify on the resolved dependency graph/bundle/artifact that removed items were truly shed (not kept alive transitively). Treat Musk's ~10% add-back rule as a *diagnostic signal* (zero add-backs suggests excessive timidity), never as a quota to fabricate reckless deletions.
 3. **Simplify & optimize (survivors only)**: Fix structural root causes instead of preserving workarounds. Collapse indirections, flatten call paths, prefer primitives and plain data, and purge deprecated patterns so they cannot be copied. Introduce a new module or abstraction only when net system complexity strictly decreases by eliminating a whole class of complexity or recurring failure.
-4. **Accelerate**: Target order-of-magnitude gains in surviving critical paths, CI, build/compilation, test cycle time, disk/bundle footprint, and signal-to-noise (cutting terminal/log slop) only after steps 1–3.
-5. **Automate**: Turn *proven recurring* defects or anti-patterns into deterministic checks (types, lint/boundary rules with actionable root-cause errors, CI gates) only after steps 1–4 — skip adding new rules if no recurring failure pattern exists, and never automate a sloppy inner loop.
+4. **Accelerate**: Target order-of-magnitude gains in surviving critical paths, CI, build/compilation, test cycle time, disk/bundle footprint, and signal-to-noise only after steps 1–3: split fast dev/CI profiles from release (drop unneeded LTO/debug/rebuilds, add `cancel-in-progress`, fast linkers/caching, selectively optimize measured dev bottlenecks), and wrap noisy runners as *summary-first* (full output to a log file, concise summary + failures on stdout) to eliminate terminal slop.
+5. **Automate**: Turn *proven recurring* defects or anti-patterns into deterministic checks (types, lint/boundary rules with actionable root-cause errors, CI gates) and lock major cuts behind **bidirectional budget ratchets** (fail on regression *and* require lowering the ceiling when improved, so shed deps/size/bloat/debt cannot silently grow back) only after steps 1–4 — skip adding new rules if no recurring failure or major budget cut justifies them, and never automate a sloppy inner loop.
 
 ## Output
 

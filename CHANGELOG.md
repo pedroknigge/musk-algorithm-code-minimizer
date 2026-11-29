@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.2 - 2026-11-28
+
+- Integrated four universal optimization patterns (inspired by production practices in `tinyhumansai/openhuman`) directly into Steps 2, 4, and 5 without adding bloat:
+  - **Step 2 (`Delete`)**: Evaluate shared-subtree dependency cohorts together and verify on the resolved graph/bundle/artifact that deleted items were truly shed (not kept alive transitively).
+  - **Step 4 (`Accelerate`)**: Split fast dev/CI profiles from release (drop unneeded LTO/debug/rebuilds, add `cancel-in-progress`, fast linkers/caching, selectively optimize measured dev bottlenecks) and wrap noisy runners as *summary-first* (full output to log file, concise summary + failures on stdout).
+  - **Step 5 (`Automate`)**: Lock major cuts behind **bidirectional budget ratchets** (fail on regression *and* require lowering the ceiling when improved so shed deps/size/bloat/debt cannot silently grow back).
+
 ## 0.10.1 - 2026-11-28
 
 - Added **Entropy Hotspot Analysis** to Mechanical Evidence and Output: uses commit frequency, most-modified files/directories, fix/revert density, temporal coupling, merged PRs, and closed issues crossed with size/complexity to mechanically pinpoint maximum-entropy areas and prioritize cuts/root-cause fixes.
