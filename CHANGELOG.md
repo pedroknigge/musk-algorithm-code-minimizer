@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 - 2026-11-28
+
+- Added **Entropy Hotspot Analysis** to Mechanical Evidence and Output: uses commit frequency, most-modified files/directories, fix/revert density, temporal coupling, merged PRs, and closed issues crossed with size/complexity to mechanically pinpoint maximum-entropy areas and prioritize cuts/root-cause fixes.
+
 ## 0.10.0 - 2026-11-28
 
 - Added **Order-of-Magnitude (10x–100x) Framing & Full-Surface Audit**: measure baselines vs. first-principles limits across **code/deps**, **CI/build/compilation/test cycle time**, **runtime speed & efficiency**, **disk/bundle/artifact footprint**, and **terminal/log/prose AI slop** instead of settling for 5% micro-tweaks.

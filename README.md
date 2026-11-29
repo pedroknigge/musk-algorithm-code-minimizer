@@ -20,9 +20,9 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
            the best part is no part
 ```
 
-Pre-1.0 (`0.10.0`). An Agent Skill for order-of-magnitude audits and surgical code/system reduction. Not a blind formatter and not a greenfield feature builder.
+Pre-1.0 (`0.10.1`). An Agent Skill for order-of-magnitude audits and surgical code/system reduction. Not a blind formatter and not a greenfield feature builder.
 
-Every finding and cut requires **mechanical evidence** across every relevant axis — code/deps, CI & build/compilation times, runtime speed & efficiency, disk/bundle/artifact size, terminal/log/prose AI slop, and closed issues/PRs/git history — backed by a clean git baseline before touching a single line.
+Every finding and cut requires **mechanical evidence** across every relevant axis — code/deps, CI & build/compilation times, runtime speed & efficiency, disk/bundle/artifact size, terminal/log/prose AI slop, and **entropy hotspots** (most-modified areas, fix/revert density, temporal coupling, merged PRs, and closed issues) — backed by a clean git baseline before touching a single line.
 
 **Core Discipline:**
 - **Think in orders of magnitude (10x–100x):** Measure real baselines vs. the first-principles limit instead of settling for 5% micro-tweaks.

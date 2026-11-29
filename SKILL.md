@@ -1,9 +1,9 @@
 ---
 name: musk-algorithm-code-minimizer
-description: "[v0.10.0] Apply Elon Musk's 5-step algorithm, 10x–100x first-principles framing, and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop across code, CI/build times, runtime speed, disk/bundle size, and terminal/prose bloat. Use when asked to audit for order-of-magnitude gains, simplify, delete dead code, speed up CI/builds, cut terminal/doc slop, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
+description: "[v0.10.1] Apply Elon Musk's 5-step algorithm, 10x–100x first-principles framing, and anti-slop discipline to eliminate accidental complexity, band-aid patches, and AI slop across code, CI/build times, runtime speed, disk/bundle size, and terminal/prose bloat. Use when asked to audit for order-of-magnitude gains, simplify, delete dead code, speed up CI/builds, cut terminal/doc slop, fix recurring issues at their root cause, or run a hardcore full-scope minimization. Do not use for greenfield feature development or purely cosmetic formatting."
 license: MIT
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
   author: pedroknigge
   source: "https://github.com/pedroknigge/musk-algorithm-code-minimizer"
 ---
@@ -45,7 +45,7 @@ Never rely solely on visual inspection, and never settle for 5% micro-tweaks whe
 - **Runtime speed & efficiency**: Hot-path latency, CPU/memory waste, redundant I/O, N+1 calls, unnecessary serialization or duplicate work.
 - **Disk, bundle & artifact footprint**: Dependency trees, build outputs, Docker image layers, dead assets, oversized caches/artifacts.
 - **Terminal, log & prose bloat (AI slop)**: Noisy CLI/terminal walls of text, redundant log spam, verbose error dumps, bloated prompts/docs/comments that drown out signal.
-- **History & recurring failures**: Git churn, reverts, and closed issues/PRs (`gh issue list --state closed`, `gh pr list`) to surface recurring symptoms and failed partial fixes.
+- **Entropy hotspots & change history**: Rank the most frequently modified files/directories, fix/revert density, temporal coupling (files always changing together), and merged PRs / closed issues (`git log --name-only`, `git log --grep="fix\|revert"`, `gh pr list --state merged`, `gh issue list --state closed`). Cross churn with size/complexity to pinpoint **maximum-entropy hotspots** and prioritize cuts and root-cause fixes where entropy concentrates.
 
 ## Preservation Criteria
 
@@ -74,4 +74,4 @@ For pure libraries or non-runnable targets, verify via test suite, type checks, 
 
 ## Output
 
-Produce a Markdown report with: scope, mode (+ 10x–100x first-principles target), preflight/baseline status, mechanical evidence across audited axes (including recurring patterns from closed issues/PRs/git), ranked **1–2 order of magnitude** levers (baseline → theoretical limit → concrete action), questioned requirements, deletion log + add-back ratio, structural root-cause changes & deterministic checks added, before/after metrics (LOC, CI/build/test time, runtime, disk/bundle size, terminal/prose output), residual risks (including deferred schema/contract cuts), and verification results (tests, build, localhost port, live checks, teardown confirmed).
+Produce a Markdown report with: scope, mode (+ 10x–100x first-principles target), preflight/baseline status, mechanical evidence across audited axes (including **entropy hotspot ranking** and recurring patterns from closed issues/PRs/git), ranked **1–2 order of magnitude** levers (baseline → theoretical limit → concrete action), questioned requirements, deletion log + add-back ratio, structural root-cause changes & deterministic checks added, before/after metrics (LOC, CI/build/test time, runtime, disk/bundle size, terminal/prose output), residual risks (including deferred schema/contract cuts), and verification results (tests, build, localhost port, live checks, teardown confirmed).
