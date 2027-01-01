@@ -31,9 +31,19 @@ Every finding and cut requires **mechanical evidence** across all relevant axes:
 - **Remove AI slop:** Delete deprecated patterns, excused hacks, and noisy terminal walls (use *summary-first* runners: full logs to disk, short summary and failures on stdout). Enforce proven repeated defects in code (Step 5), not prose.
 - **Hard Rules (all modes):** Never weaken active tests, security, locks, or destructively alter persisted database schemas or public contracts. Verify runnable apps live on `localhost` (free port) after each batch and roll back immediately on failure.
 
-Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, and 70+ more).
+Install once. It lands in every coding agent the [Skills CLI](https://github.com/vercel-labs/skills) finds (Grok, Claude Code, Cursor, Codex, Windsurf, Copilot, Gemini CLI, fx, and 70+ more).
 
 ## 📦 Install (all your agents, all projects)
+
+Paste this prompt into your coding agent:
+
+```text
+Install the musk-algorithm-code-minimizer Agent Skill from https://github.com/pedroknigge/musk-algorithm-code-minimizer. Prefer `npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y`. For Vercel fx, copy the skill folder (do not symlink) into ~/.agents/skills/musk-algorithm-code-minimizer or ~/.fx/skills/musk-algorithm-code-minimizer, or run `npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y -a fx`. Invoke it in fx with $musk-algorithm-code-minimizer.
+```
+
+Then run the commands for your platform.
+
+### Skills CLI (macOS, Linux, Windows)
 
 ```bash
 npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
@@ -42,6 +52,30 @@ npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y
 `-g` installs globally in your home directory for all projects. Omit `-g` to install only in the current repository. `-y` skips prompts. The CLI detects installed agents and **symlinks** them to one copy, so updates stay one command.
 
 This repository is a valid Agent Skill (`SKILL.md` at the root) per [agentskills.io](https://agentskills.io/specification).
+
+### fx (macOS and Linux)
+
+[fx](https://github.com/vercel-labs/fx) stable v0.0.21 reads `~/.agents/skills/` and `~/.fx/skills/`. Copy the skill folder. Do not symlink: fx does not follow symbolic links in `~/.fx/skills/`.
+
+```bash
+npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y -a fx
+```
+
+Or copy without Node (pick one destination):
+
+```bash
+git clone https://github.com/pedroknigge/musk-algorithm-code-minimizer.git /tmp/musk-algorithm-code-minimizer
+mkdir -p ~/.agents/skills
+cp -R /tmp/musk-algorithm-code-minimizer ~/.agents/skills/musk-algorithm-code-minimizer
+```
+
+```bash
+git clone https://github.com/pedroknigge/musk-algorithm-code-minimizer.git /tmp/musk-algorithm-code-minimizer
+mkdir -p ~/.fx/skills
+cp -R /tmp/musk-algorithm-code-minimizer ~/.fx/skills/musk-algorithm-code-minimizer
+```
+
+Inside fx, install from the repository with `/skills install pedroknigge/musk-algorithm-code-minimizer`. Confirm discovery with `fx doctor skills`.
 
 ## 🔄 Update
 
@@ -60,6 +94,7 @@ npx skills update -g -y
 In any supported agent:
 
 - `/musk-algorithm-code-minimizer`
+- `$musk-algorithm-code-minimizer` in fx
 - “audita el proyecto y dime cómo mejorarlo 1–2 órdenes de magnitud en velocidad, CI, compilación, espacio en disco y ruido en terminal”
 - “minimize `src/billing` using the Musk algorithm”
 - “elimina código muerto y complejidad accidental en este módulo”
@@ -84,7 +119,7 @@ npx skills use pedroknigge/musk-algorithm-code-minimizer
 git clone https://github.com/pedroknigge/musk-algorithm-code-minimizer.git ~/.grok/skills/musk-algorithm-code-minimizer
 ```
 
-Symlink or copy that folder into the skills directory of each agent you use (`~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, `~/.agents/skills/`, …). Prefer `npx skills add` so updates stay one command.
+Copy that folder into the skills directory of each agent you use (`~/.claude/skills/`, `~/.cursor/skills/`, `~/.codex/skills/`, `~/.agents/skills/`, …). For fx, copy (do not symlink) into `~/.agents/skills/musk-algorithm-code-minimizer` or `~/.fx/skills/musk-algorithm-code-minimizer`. Prefer `npx skills add` so updates stay one command. For fx only, `npx skills add pedroknigge/musk-algorithm-code-minimizer -g -y -a fx` is enough.
 
 ## License
 
