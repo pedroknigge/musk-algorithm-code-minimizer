@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Follow skill install contract v1: one real copy in `.agents/skills`, a Claude Code adapter symlink, no copies in fx or other harness folders.
+- Add vendored `doctor.sh` (`skill-place.sh`) with `doctor`, `doctor --fix`, trash, and restore.
+- Rewrite install docs: copy-paste agent prompt first, `npx skills add` without `--copy`, manual clone into `~/.agents/skills` only.
+
 ## 0.11.0 - 2026-11-28
 
 - Rewrote `SKILL.md` completely in **ASD-STE100 Simplified Technical English**: short active-voice sentences, imperative instructions, unambiguous vocabulary, and zero idioms or fluff.
